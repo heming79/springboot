@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.VideoApiModelMapper">
+
+    <resultMap id="VideoApiModelResultMap" type="com.example.entity.VideoApiModel">
+        <id column="id" property="id"/>
+        <result column="model_name" property="modelName"/>
+        <result column="model_code" property="modelCode"/>
+        <result column="description" property="description"/>
+        <result column="api_url" property="apiUrl"/>
+        <result column="api_key" property="apiKey"/>
+        <result column="status" property="status"/>
+        <result column="config" property="config" typeHandler="org.apache.ibatis.type.JsonTypeHandler"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="VideoApiModelResultMap">
+        SELECT id, model_name, model_code, description, api_url, api_key, status, config, created_at, updated_at
+        FROM video_api_models
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findById" resultMap="VideoApiModelResultMap">
+        SELECT id, model_name, model_code, description, api_url, api_key, status, config, created_at, updated_at
+        FROM video_api_models
+        WHERE id = #{id}
+    </select>
+
+    <select id="findByModelCode" resultMap="VideoApiModelResultMap">
+        SELECT id, model_name, model_code, description, api_url, api_key, status, config, created_at, updated_at
+        FROM video_api_models
+        WHERE model_code = #{modelCode}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO video_api_models (model_name, model_code, description, api_url, api_key, status, config, created_at, updated_at)
+        VALUES (#{modelName}, #{modelCode}, #{description}, #{apiUrl}, #{apiKey}, #{status}, #{config, typeHandler=org.apache.ibatis.type.JsonTypeHandler}, NOW(), NOW())
+    </insert>
+
+    <update id="update">
+        UPDATE video_api_models
+        SET model_name = #{modelName},
+            model_code = #{modelCode},
+            description = #{description},
+            api_url = #{apiUrl},
+            api_key = #{apiKey},
+            status = #{status},
+            config = #{config, typeHandler=org.apache.ibatis.type.JsonTypeHandler},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM video_api_models WHERE id = #{id}
+    </delete>
+
+    <select id="existsByModelCode" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM video_api_models
+        WHERE model_code = #{modelCode}
+    </select>
+
+    <select id="findByStatus" resultMap="VideoApiModelResultMap">
+        SELECT id, model_name, model_code, description, api_url, api_key, status, config, created_at, updated_at
+        FROM video_api_models
+        WHERE status = #{status}
+        ORDER BY created_at DESC
+    </select>
+</mapper>

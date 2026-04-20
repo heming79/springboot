@@ -1,0 +1,17 @@
+D:\trae_projects\springboot\src\main\java\com\example\controller\VideoApiModelController.java
+D:\trae_projects\springboot\src\main\java\com\example\dto\UserDTO.java
+D:\trae_projects\springboot\src\main\java\com\example\SpringbootDemoApplication.java
+D:\trae_projects\springboot\src\main\java\com\example\entity\VideoApiModel.java
+D:\trae_projects\springboot\src\main\java\com\example\mapper\VideoApiModelMapper.java
+D:\trae_projects\springboot\src\main\java\com\example\config\RedisConfig.java
+D:\trae_projects\springboot\src\main\java\com\example\controller\UserController.java
+D:\trae_projects\springboot\src\main\java\com\example\dto\VideoApiModelResponseDTO.java
+D:\trae_projects\springboot\src\main\java\com\example\service\UserService.java
+D:\trae_projects\springboot\src\main\java\com\example\exception\DuplicateResourceException.java
+D:\trae_projects\springboot\src\main\java\com\example\dto\VideoApiModelDTO.java
+D:\trae_projects\springboot\src\main\java\com\example\exception\ResourceNotFoundException.java
+D:\trae_projects\springboot\src\main\java\com\example\dto\UserResponseDTO.java
+D:\trae_projects\springboot\src\main\java\com\example\mapper\UserMapper.java
+D:\trae_projects\springboot\src\main\java\com\example\entity\User.java
+D:\trae_projects\springboot\src\main\java\com\example\exception\GlobalExceptionHandler.java
+D:\trae_projects\springboot\src\main\java\com\example\service\VideoApiModelService.java
