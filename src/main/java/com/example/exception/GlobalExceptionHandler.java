@@ -66,18 +66,46 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }
 
-    public record ErrorResponse(
-            int status,
-            String error,
-            String message,
-            LocalDateTime timestamp
-    ) {}
+    public static class ErrorResponse {
+        private int status;
+        private String error;
+        private String message;
+        private LocalDateTime timestamp;
 
-    public record ValidationErrorResponse(
-            int status,
-            String error,
-            String message,
-            LocalDateTime timestamp,
-            Map<String, String> errors
-    ) {}
+        public ErrorResponse(int status, String error, String message, LocalDateTime timestamp) {
+            this.status = status;
+            this.error = error;
+            this.message = message;
+            this.timestamp = timestamp;
+        }
+
+        public int getStatus() {
+            return status;
+        }
+
+        public String getError() {
+            return error;
+        }
+
+        public String getMessage() {
+            return message;
+        }
+
+        public LocalDateTime getTimestamp() {
+            return timestamp;
+        }
+    }
+
+    public static class ValidationErrorResponse extends ErrorResponse {
+        private Map<String, String> errors;
+
+        public ValidationErrorResponse(int status, String error, String message, LocalDateTime timestamp, Map<String, String> errors) {
+            super(status, error, message, timestamp);
+            this.errors = errors;
+        }
+
+        public Map<String, String> getErrors() {
+            return errors;
+        }
+    }
 }

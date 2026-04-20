@@ -3,7 +3,7 @@ package com.example.controller;
 import com.example.dto.UserDTO;
 import com.example.dto.UserResponseDTO;
 import com.example.service.UserService;
-import jakarta.validation.Valid;
+import javax.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

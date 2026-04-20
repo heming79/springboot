@@ -29,9 +29,14 @@ CREATE TABLE IF NOT EXISTS video_api_models (
     INDEX idx_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 默认用户数据
+-- 密码说明：此处存储的是明文密码（演示用），实际生产环境应使用BCrypt等加密算法
+-- 默认账号信息：
+--   用户名: admin  密码: admin123
+--   用户名: user1  密码: user123
 INSERT INTO users (username, password, email, status) VALUES 
-('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5E', 'admin@example.com', 1),
-('user1', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5E', 'user1@example.com', 1);
+('admin', 'admin123', 'admin@example.com', 1),
+('user1', 'user123', 'user1@example.com', 1);
 
 INSERT INTO video_api_models (model_name, model_code, description, api_url, status, config) VALUES 
 ('OpenAI GPT-4V', 'openai-gpt4v', 'OpenAI GPT-4 Vision API for video analysis', 'https://api.openai.com/v1/chat/completions', 1, '{"max_tokens": 4096, "temperature": 0.7}'),
